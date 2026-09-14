@@ -1,0 +1,10 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# 本地跑出来的排查报告（脚本默认输出到 /tmp，防止手工拷贝进仓库误提交）
+hw_toolkit_*/
+*.log
