@@ -38,10 +38,13 @@ SCRIPT_NAME="$(basename "$0" 2>/dev/null || echo hw_toolkit.sh)"
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 SCRIPT_PID=$$
 START_TS=$(date +%s)
-OUTPUT_DIR="/tmp/hw_toolkit_$(date +%Y%m%d_%H%M%S)"
-FULL_REPORT="$OUTPUT_DIR/full_report.txt"
-SUMMARY_FILE="$OUTPUT_DIR/summary.txt"
-SUSPECT_FILES="$OUTPUT_DIR/suspect_files.txt"
+# 输出目录在 _init_output() 中用 mktemp 原子创建：
+# 放在函数里执行，避免 --help 退出时也留下一个空目录；
+# mktemp -d 用 O_EXCL 创建 0700 目录，避免 /tmp 下可预测路径被预先埋符号链接劫持
+OUTPUT_DIR=""
+FULL_REPORT=""
+SUMMARY_FILE=""
+SUSPECT_FILES=""
 
 # 计数器：最终以 $OUTPUT_DIR/.cnt_* 字段文件为准（generate_summary 中读取）
 # 定义空值仅为 set -u 兜底，实际计数由 log_* 写入字段文件。
@@ -115,9 +118,17 @@ fi
 
 #==================== 输出函数 ====================
 _init_output() {
-  mkdir -p "$OUTPUT_DIR" || {
-    echo "无法创建输出目录 $OUTPUT_DIR"; exit 1
+  # 时间戳仅供辨识，随机后缀由 mktemp 生成，路径不可预测
+  OUTPUT_DIR="$(mktemp -d "/tmp/hw_toolkit_$(date +%Y%m%d_%H%M%S).XXXXXXXX" 2>/dev/null)" || {
+    echo "无法创建输出目录" >&2; exit 1
   }
+  # 二次确认：必须是真实目录且不是符号链接
+  if [ -z "$OUTPUT_DIR" ] || [ ! -d "$OUTPUT_DIR" ] || [ -L "$OUTPUT_DIR" ]; then
+    echo "输出目录异常: $OUTPUT_DIR" >&2; exit 1
+  fi
+  FULL_REPORT="$OUTPUT_DIR/full_report.txt"
+  SUMMARY_FILE="$OUTPUT_DIR/summary.txt"
+  SUSPECT_FILES="$OUTPUT_DIR/suspect_files.txt"
   : > "$FULL_REPORT"
   : > "$SUSPECT_FILES"
   # 计数器文件：管道子 shell 中也能累加统计

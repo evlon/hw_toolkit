@@ -266,7 +266,7 @@ done
 
 ## 输出
 
-跑完在 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS/` 下有三个文件：
+跑完在 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS.XXXXXXXX/` 下有三个文件（`XXXXXXXX` 是 `mktemp` 生成的随机后缀，路径不可预测，避免 `/tmp` 下被符号链接劫持）：
 
 - **full_report.txt** — 完整报告，所有模块的详细输出，纯文本无色码
 - **suspect_files.txt** — 疑似恶意文件/进程/IP 清单，去重后 TSV 格式（`路径\t原因`）
@@ -306,8 +306,8 @@ done
 --------------------------------------------------------------------------------
 状态: 存在高危告警 - 需立即处置
 
-详细结果见: /tmp/hw_toolkit_20260904_103000/full_report.txt
-疑似文件清单: /tmp/hw_toolkit_20260904_103000/suspect_files.txt
+详细结果见: /tmp/hw_toolkit_20260904_103000.a1b2c3d4/full_report.txt
+疑似文件清单: /tmp/hw_toolkit_20260904_103000.a1b2c3d4/suspect_files.txt
 ================================================================================
 ```
 
@@ -333,7 +333,7 @@ done
 
 不会做的事：改任何系统配置、kill 任何进程、封任何 IP、动防火墙规则、删任何文件、装/卸任何软件、改任何文件属性（`chmod`/`chown`/`touch`/`chattr` 一个都不碰）。
 
-**唯一写入位置**就是 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS/` 下的三个报告文件。`umask 077`，报告只有 root 能读，防止普通用户看到里面的 IP、账户、凭据 key 名。
+**唯一写入位置**就是 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS.XXXXXXXX/` 下的三个报告文件。`umask 077`，报告只有 root 能读，防止普通用户看到里面的 IP、账户、凭据 key 名。
 
 ---
 

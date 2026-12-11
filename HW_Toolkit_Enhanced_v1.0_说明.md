@@ -267,7 +267,7 @@ sudo ./hw_toolkit.sh --skip-web --skip-vuln --skip-ti --skip-container
 
 ## 五、输出与报告
 
-脚本执行完成后，在 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS/` 目录下生成三个文件：
+脚本执行完成后，在 `/tmp/hw_toolkit_YYYYMMDD_HHMMSS.XXXXXXXX/` 目录下生成三个文件（`XXXXXXXX` 为 `mktemp` 生成的随机后缀，路径不可预测）：
 
 | 文件 | 说明 |
 |------|------|
@@ -287,7 +287,7 @@ sudo ./hw_toolkit.sh --skip-web --skip-vuln --skip-ti --skip-container
 用户:     root (UID=0)
 模式:     full
 耗时:     3分12秒
-报告目录: /tmp/hw_toolkit_20260904_103000
+报告目录: /tmp/hw_toolkit_20260904_103000.a1b2c3d4
 
 --------------------------------------------------------------------------------
 扫描结果统计
@@ -306,8 +306,8 @@ sudo ./hw_toolkit.sh --skip-web --skip-vuln --skip-ti --skip-container
 --------------------------------------------------------------------------------
 状态: 存在高危告警 - 需立即处置
 
-详细结果见: /tmp/hw_toolkit_20260904_103000/full_report.txt
-疑似文件清单: /tmp/hw_toolkit_20260904_103000/suspect_files.txt
+详细结果见: /tmp/hw_toolkit_20260904_103000.a1b2c3d4/full_report.txt
+疑似文件清单: /tmp/hw_toolkit_20260904_103000.a1b2c3d4/suspect_files.txt
 
 ================================================================================
 ```
@@ -333,7 +333,7 @@ sudo ./hw_toolkit.sh --skip-web --skip-vuln --skip-ti --skip-container
 | 检查服务状态（`systemctl status` 只读子命令） | 安装/卸载任何软件 |
 | 计算文件熵值（`python3` 只读） | 修改任何文件属性（含 `chattr`、`chmod`、`chown`、`touch`） |
 
-**写入位置仅限**：`/tmp/hw_toolkit_YYYYMMDD_HHMMSS/{full_report.txt, summary.txt, suspect_files.txt}`。
+**写入位置仅限**：`/tmp/hw_toolkit_YYYYMMDD_HHMMSS.XXXXXXXX/{full_report.txt, summary.txt, suspect_files.txt}`。
 
 **审计友好**：`umask 077`，报告文件仅 root 可读，避免敏感信息（IP、账户名、凭据 key）泄露给普通用户。
 
